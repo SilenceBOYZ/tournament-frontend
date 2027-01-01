@@ -1,0 +1,49 @@
+<h1 appTypo="h1">Button</h1>
+<p appTypo="lead" class="mt-2">
+  Directive <code appTypo="code">appButton</code> on <code appTypo="code">&lt;button&gt;</code> or
+  <code appTypo="code">&lt;a&gt;</code>.
+</p>
+
+<app-preview title="Variants">
+  <button appButton>Default</button>
+  <button appButton variant="secondary">Secondary</button>
+  <button appButton variant="outline">Outline</button>
+  <button appButton variant="ghost">Ghost</button>
+  <button appButton variant="destructive">Destructive</button>
+  <a appButton variant="link" href="#">Link</a>
+</app-preview>
+
+<app-preview title="Sizes">
+  <button appButton size="xs">XS</button>
+  <button appButton size="sm">Small</button>
+  <button appButton>Default</button>
+  <button appButton size="lg">Large</button>
+</app-preview>
+
+<app-preview title="With icon" description="A Lucide svg inside is sized to 16px automatically.">
+  <button appButton><svg lucidePlus></svg> Add team</button>
+  <button appButton variant="outline" size="sm">Next <svg lucideChevronRight></svg></button>
+  <button appButton disabled><svg lucideLoaderCircle class="animate-spin"></svg> Saving…</button>
+</app-preview>
+
+<app-preview title="Icon only" description="Always give icon-only buttons an aria-label.">
+  <button appButton variant="outline" size="icon-xs" aria-label="Add">
+    <svg lucidePlus></svg>
+  </button>
+  <button appButton variant="outline" size="icon-sm" aria-label="Add">
+    <svg lucidePlus></svg>
+  </button>
+  <button appButton variant="outline" size="icon" aria-label="Add"><svg lucidePlus></svg></button>
+  <button appButton variant="outline" size="icon-lg" aria-label="Add">
+    <svg lucidePlus></svg>
+  </button>
+  <button appButton variant="destructive" size="icon" aria-label="Delete team">
+    <svg lucideTrash2></svg>
+  </button>
+</app-preview>
+
+<app-preview title="States">
+  <button appButton disabled>Disabled</button>
+  <button appButton variant="outline" aria-invalid="true">Invalid</button>
+  <button appButton class="rounded-full">class override</button>
+</app-preview>

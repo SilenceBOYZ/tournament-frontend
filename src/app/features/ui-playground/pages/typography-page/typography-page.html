@@ -1,0 +1,41 @@
+<h1 appTypo="h1">Typography</h1>
+<p appTypo="lead" class="mt-2">
+  Directive <code appTypo="code">[appTypo]</code> on a native element.
+</p>
+
+<app-preview title="Headings" description="h1 – h4">
+  <div class="w-full">
+    <h1 appTypo="h1">FIBA Tournament Manager</h1>
+    <h2 appTypo="h2" class="mt-6">Registration</h2>
+    <h3 appTypo="h3" class="mt-6">Roster rules</h3>
+    <h4 appTypo="h4" class="mt-6">Standings</h4>
+  </div>
+</app-preview>
+
+<app-preview title="Body" description="p, blockquote, list, inline code">
+  <div class="w-full">
+    <p appTypo="p">
+      Each team fills in its own roster through a private link. The organizer reviews the submission
+      and approves it before the draw.
+    </p>
+    <blockquote appTypo="blockquote">"Only approved teams can be drawn into groups."</blockquote>
+    <ul appTypo="list">
+      <li>5 to 12 players per team</li>
+      <li>Jersey numbers 0, 00 and 1–99, unique per team</li>
+      <li>Head coach and team manager are required</li>
+    </ul>
+    <p appTypo="p">
+      A win gives <code appTypo="code">2</code> points, a loss <code appTypo="code">1</code>, a
+      forfeit <code appTypo="code">0</code>.
+    </p>
+  </div>
+</app-preview>
+
+<app-preview title="Helpers" description="lead, large, small, muted">
+  <div class="w-full space-y-3">
+    <p appTypo="lead">Lead — Create leagues, register teams and follow live scores.</p>
+    <div appTypo="large">Large — Group A</div>
+    <div><small appTypo="small">Small — Valid until 31/12</small></div>
+    <p appTypo="muted">Muted — Last updated 2 minutes ago.</p>
+  </div>
+</app-preview>

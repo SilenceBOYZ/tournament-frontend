@@ -1,0 +1,44 @@
+<h1 appTypo="h1">Table</h1>
+<p appTypo="lead" class="mt-2">
+  Directives on native table elements; import <code appTypo="code">TABLE_IMPORTS</code>.
+</p>
+
+<app-preview title="Standings" description="Caption, header, body, footer; numbers right-aligned.">
+  <div appTableContainer>
+    <table appTable>
+      <caption appTableCaption>
+        Group A standings (demo data).
+      </caption>
+      <thead appTableHeader>
+        <tr appTableRow>
+          <th appTableHead class="w-12">#</th>
+          <th appTableHead>Team</th>
+          <th appTableHead class="text-right">P</th>
+          <th appTableHead class="text-right">W</th>
+          <th appTableHead class="text-right">L</th>
+          <th appTableHead class="text-right">+/−</th>
+          <th appTableHead class="text-right">Pts</th>
+        </tr>
+      </thead>
+      <tbody appTableBody>
+        @for (row of standings; track row.team) {
+          <tr appTableRow [attr.data-state]="row.rank === 1 ? 'selected' : null">
+            <td appTableCell class="font-medium">{{ row.rank }}</td>
+            <td appTableCell>{{ row.team }}</td>
+            <td appTableCell class="text-right">{{ row.played }}</td>
+            <td appTableCell class="text-right">{{ row.won }}</td>
+            <td appTableCell class="text-right">{{ row.lost }}</td>
+            <td appTableCell class="text-right">{{ row.diff > 0 ? '+' : '' }}{{ row.diff }}</td>
+            <td appTableCell class="text-right font-semibold">{{ row.points }}</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot appTableFooter>
+        <tr appTableRow>
+          <td appTableCell colspan="6">Total points</td>
+          <td appTableCell class="text-right">{{ totalPoints }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</app-preview>

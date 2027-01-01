@@ -1,0 +1,36 @@
+<h1 appTypo="h1">Icon</h1>
+<p appTypo="lead" class="mt-2">
+  Lucide via <code appTypo="code">&#64;lucide/angular</code> — import the icon, then
+  <code appTypo="code">&lt;svg lucideTrophy&gt;&lt;/svg&gt;</code>.
+</p>
+
+<app-preview title="Set" description="Icons the tournament app will likely use.">
+  <svg lucideTrophy></svg>
+  <svg lucideUsers></svg>
+  <svg lucideCalendar></svg>
+  <svg lucideMapPin></svg>
+  <svg lucideTimer></svg>
+  <svg lucideShield></svg>
+</app-preview>
+
+<app-preview title="Size" description="class size-* (Tailwind) — default is 24px.">
+  <svg lucideTrophy class="size-4"></svg>
+  <svg lucideTrophy class="size-5"></svg>
+  <svg lucideTrophy></svg>
+  <svg lucideTrophy class="size-8"></svg>
+  <svg lucideTrophy class="size-10"></svg>
+</app-preview>
+
+<app-preview title="Color" description="Stroke is currentColor, so text-* sets it.">
+  <svg lucideTrophy class="text-foreground"></svg>
+  <svg lucideTrophy class="text-muted-foreground"></svg>
+  <svg lucideTrophy class="text-primary"></svg>
+  <svg lucideTrophy class="text-destructive"></svg>
+</app-preview>
+
+<app-preview title="Stroke width" description="[strokeWidth] input — default 2.">
+  <svg lucideTrophy class="size-8" [strokeWidth]="1"></svg>
+  <svg lucideTrophy class="size-8" [strokeWidth]="1.5"></svg>
+  <svg lucideTrophy class="size-8"></svg>
+  <svg lucideTrophy class="size-8" [strokeWidth]="2.5"></svg>
+</app-preview>
