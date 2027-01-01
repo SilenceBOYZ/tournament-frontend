@@ -1,0 +1,99 @@
+<h1 appTypo="h1">Select</h1>
+<p appTypo="lead" class="mt-2">
+  <code appTypo="code">app-select</code> — single and multiple dropdown, built on Angular Aria's
+  combobox + listbox. Works with <code appTypo="code">FormControl</code> or
+  <code appTypo="code">[(value)]</code>.
+</p>
+
+<app-preview
+  title="Single"
+  description="[(value)] two-way binding. Arrow keys move, Enter/Space picks, typing a letter jumps."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-select
+      label="Group"
+      [options]="groups"
+      [value]="picked()"
+      (valueChange)="picked.set($event)"
+    />
+    <p appTypo="muted">value = {{ pickedText() }}</p>
+  </div>
+</app-preview>
+
+<app-preview
+  title="Multiple"
+  description="multiple — Enter/Space toggles and the popup stays open; shows the first pick plus a count."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-select
+      label="Players"
+      multiple
+      [options]="players"
+      [value]="pickedPlayers()"
+      (valueChange)="pickedPlayers.set($event)"
+    />
+    <p appTypo="muted">value = {{ playersText() }}</p>
+  </div>
+</app-preview>
+
+<app-preview
+  title="FormControl"
+  description="[formControl] + required. Open it and press Escape — it becomes touched and shows the error."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-select label="Group" [options]="groups" [formControl]="group" />
+    @if (groupError(); as error) {
+      <p class="text-sm text-destructive">{{ error }}</p>
+    }
+  </div>
+</app-preview>
+
+<app-preview
+  title="Multiple + FormControl"
+  description="A multiple select writes an array (empty = nothing picked)."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-select label="Positions" multiple [options]="positions" [formControl]="playerPositions" />
+    <p appTypo="muted">value = {{ positionsText() }}</p>
+  </div>
+</app-preview>
+
+<app-preview
+  title="Disabled options & whole field"
+  description="An option can be disabled; the field too."
+>
+  <div class="w-full max-w-sm space-y-3">
+    <app-select
+      label="Group (B disabled)"
+      [options]="[
+        { value: 'A', label: 'Group A' },
+        { value: 'B', label: 'Group B', disabled: true },
+        { value: 'C', label: 'Group C' },
+      ]"
+    />
+    <app-select label="Disabled field" [options]="groups" [value]="'A'" [disabled]="true" />
+  </div>
+</app-preview>
+
+<app-preview
+  title="Sizes"
+  description="sm · md (default) · lg — same heights as Input, Button and Date picker."
+>
+  <div class="w-full max-w-sm space-y-3">
+    <app-select size="sm" placeholder="Small" [options]="groups" />
+    <app-select size="md" placeholder="Medium" [options]="groups" />
+    <app-select size="lg" placeholder="Large" [options]="groups" />
+  </div>
+</app-preview>
+
+<app-preview title="Invalid" description="invalid input forces the red error state.">
+  <div class="w-full max-w-sm">
+    <app-select label="Group" placeholder="Pick a group" [options]="groups" [invalid]="true" />
+  </div>
+</app-preview>
+
+<app-preview title="Empty" description="No options — the popup shows emptyText.">
+  <div class="w-full max-w-sm">
+    <app-select label="Team" [options]="[]" emptyText="No teams yet" />
+  </div>
+</app-preview>

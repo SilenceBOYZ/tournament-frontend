@@ -13,11 +13,17 @@
   <a appButton variant="link" href="#">Link</a>
 </app-preview>
 
-<app-preview title="Sizes">
+<app-preview title="Sizes" description="sm · md (default) · lg — plus shadcn's extra xs.">
   <button appButton size="xs">XS</button>
   <button appButton size="sm">Small</button>
-  <button appButton>Default</button>
+  <button appButton size="md">Medium</button>
   <button appButton size="lg">Large</button>
+</app-preview>
+
+<app-preview title="Sizes with icon">
+  <button appButton size="sm"><svg lucidePlus></svg> Add team</button>
+  <button appButton size="md"><svg lucidePlus></svg> Add team</button>
+  <button appButton size="lg"><svg lucidePlus></svg> Add team</button>
 </app-preview>
 
 <app-preview title="With icon" description="A Lucide svg inside is sized to 16px automatically.">

@@ -12,6 +12,12 @@ export const UI_PLAYGROUND_ROUTES: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'typography' },
       {
+        path: 'colors',
+        title: 'Colors · UI Playground',
+        loadComponent: () =>
+          import('@features/ui-playground/pages/colors-page/colors-page').then((m) => m.ColorsPage),
+      },
+      {
         path: 'typography',
         title: 'Typography · UI Playground',
         loadComponent: () =>
@@ -36,6 +42,32 @@ export const UI_PLAYGROUND_ROUTES: Routes = [
         title: 'Table · UI Playground',
         loadComponent: () =>
           import('@features/ui-playground/pages/table-page/table-page').then((m) => m.TablePage),
+      },
+      {
+        path: 'badge',
+        title: 'Badge · UI Playground',
+        loadComponent: () =>
+          import('@features/ui-playground/pages/badge-page/badge-page').then((m) => m.BadgePage),
+      },
+      {
+        path: 'input',
+        title: 'Input · UI Playground',
+        loadComponent: () =>
+          import('@features/ui-playground/pages/input-page/input-page').then((m) => m.InputPage),
+      },
+      {
+        path: 'date-picker',
+        title: 'Date Picker · UI Playground',
+        loadComponent: () =>
+          import('@features/ui-playground/pages/date-picker-page/date-picker-page').then(
+            (m) => m.DatePickerPage,
+          ),
+      },
+      {
+        path: 'select',
+        title: 'Select · UI Playground',
+        loadComponent: () =>
+          import('@features/ui-playground/pages/select-page/select-page').then((m) => m.SelectPage),
       },
     ],
   },

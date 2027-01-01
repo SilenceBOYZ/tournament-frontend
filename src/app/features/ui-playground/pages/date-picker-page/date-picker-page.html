@@ -1,0 +1,68 @@
+<h1 appTypo="h1">Date picker</h1>
+<p appTypo="lead" class="mt-2">
+  <code appTypo="code">app-date-picker</code> (one date) and
+  <code appTypo="code">app-date-range-picker</code> (From / To) — built on Angular
+  Aria's combobox + grid. Works with <code appTypo="code">FormControl</code> or
+  <code appTypo="code">[(value)]</code>.
+</p>
+
+<app-preview
+  title="Basic"
+  description="[(value)] two-way binding. Pick a day, or click the month heading to jump months/years."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-date-picker label="Match date" [value]="picked()" (valueChange)="picked.set($event)" />
+    <p appTypo="muted">value = {{ picked() ? 'Date ' + picked()!.toDateString() : 'null' }}</p>
+  </div>
+</app-preview>
+
+<app-preview
+  title="FormControl"
+  description="[formControl] + required. Open it and press Escape — it becomes touched and shows the error."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-date-picker label="Date of birth" [formControl]="birthDate" />
+    @if (birthDateError(); as error) {
+      <p class="text-sm text-destructive">{{ error }}</p>
+    }
+    <p appTypo="muted">control value = {{ birthDateValue() }}</p>
+  </div>
+</app-preview>
+
+<app-preview
+  title="minDate / maxDate"
+  description="Days outside today → +14 days are disabled (not clickable, skipped by the arrow keys)."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <app-date-picker
+      label="Match date"
+      [minDate]="today"
+      [maxDate]="inTwoWeeks"
+      [value]="startDate.value"
+      (valueChange)="startDate.setValue($event)"
+    />
+    <p appTypo="muted">Today is {{ today.toDateString() }}.</p>
+  </div>
+</app-preview>
+
+<app-preview title="Locale" description="locale=&quot;vi-VN&quot; — month names and the month grid come from Intl.">
+  <app-date-picker label="Ngày thi đấu" locale="vi-VN" />
+</app-preview>
+
+<app-preview title="Sizes" description="sm · md (default) · lg — same heights as Input and Button.">
+  <div class="w-full max-w-sm space-y-3">
+    <app-date-picker size="sm" placeholder="Small" />
+    <app-date-picker size="md" placeholder="Medium" />
+    <app-date-picker size="lg" placeholder="Large" />
+  </div>
+</app-preview>
+
+<app-preview
+  title="Range"
+  description="app-date-range-picker — nothing is committed until Apply. Start-after-end clears the end; end-before-start is rejected."
+>
+  <div class="w-full max-w-md space-y-2">
+    <app-date-range-picker [value]="range()" (valueChange)="range.set($event)" />
+    <p appTypo="muted">value = {{ rangeText() }}</p>
+  </div>
+</app-preview>

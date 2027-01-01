@@ -1,0 +1,66 @@
+<h1 appTypo="h1">Badge</h1>
+<p appTypo="lead" class="mt-2">
+  Directive <code appTypo="code">appBadge</code> on <code appTypo="code">&lt;span&gt;</code> or
+  <code appTypo="code">&lt;a&gt;</code>.
+</p>
+
+<app-preview title="Variants">
+  <span appBadge>Badge</span>
+  <span appBadge variant="secondary">Secondary</span>
+  <span appBadge variant="destructive">Destructive</span>
+  <span appBadge variant="outline">Outline</span>
+  <span appBadge variant="ghost">Ghost</span>
+  <span appBadge variant="link">Link</span>
+  <span appBadge variant="success">Success</span>
+  <span appBadge variant="warning">Warning</span>
+</app-preview>
+
+<app-preview
+  title="Palette"
+  description="Pastel colour variants: cyan · blue · purple · pink · red · orange · yellow · green."
+>
+  @for (v of palette; track v) {
+    <span appBadge [variant]="v" class="capitalize">{{ v }}</span>
+  }
+</app-preview>
+
+<app-preview
+  title="Registration status"
+  description="[status] picks the colour, the statusLabel pipe gives the label — BRD D15."
+>
+  @for (s of statuses; track s) {
+    <span appBadge [status]="s">{{ s | statusLabel }}</span>
+  }
+</app-preview>
+
+<app-preview title="Sizes" description="sm · md (default) · lg">
+  <span appBadge size="sm">Small</span>
+  <span appBadge size="md">Medium</span>
+  <span appBadge size="lg">Large</span>
+  <span appBadge variant="warning" size="sm"><svg lucideClock></svg> Pending</span>
+  <span appBadge variant="warning" size="md"><svg lucideClock></svg> Pending</span>
+  <span appBadge variant="warning" size="lg"><svg lucideClock></svg> Pending</span>
+  <span appBadge status="APPROVED" size="lg">{{ 'APPROVED' | statusLabel }}</span>
+</app-preview>
+
+<app-preview title="With icon" description="A Lucide svg inside is sized to 12px automatically.">
+  <span appBadge variant="blue"> <svg lucideBadgeCheck></svg> Verified </span>
+  <span appBadge variant="outline"><svg lucideClock></svg> Pending</span>
+  <span appBadge variant="destructive"><svg lucideCircleAlert></svg> Needs changes</span>
+</app-preview>
+
+<app-preview title="Counter" description="class override: round, fixed height, tabular numbers.">
+  <span appBadge class="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">8</span>
+  <span appBadge variant="destructive" class="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">
+    99
+  </span>
+  <span appBadge variant="outline" class="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">
+    20+
+  </span>
+</app-preview>
+
+<app-preview title="As link" description="Hover styles only apply on <a>.">
+  <a appBadge href="#">Default link</a>
+  <a appBadge variant="secondary" href="#">Secondary link</a>
+  <a appBadge variant="outline" href="#">Outline link</a>
+</app-preview>

@@ -1,0 +1,90 @@
+<div
+  #combobox="ngCombobox"
+  ngCombobox
+  [disabled]="isDisabled()"
+  [expanded]="popupExpanded()"
+  (expandedChange)="onExpandedChange($event)"
+  [class]="triggerClass()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-invalid]="showInvalid() || null"
+>
+  <span class="min-w-0 text-wrap" [class.text-muted-foreground]="!isApplied()">
+    {{ triggerLabel() }}
+  </span>
+  <svg lucideCalendar class="size-4 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+</div>
+
+<ng-template
+  [cdkConnectedOverlay]="{ origin: combobox.element }"
+  [cdkConnectedOverlayOpen]="popupExpanded()"
+  [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+  (overlayOutsideClick)="onExpandedChange(false)"
+  (detach)="onExpandedChange(false)"
+>
+  <ng-template ngComboboxPopup [combobox]="combobox" popupType="dialog">
+    <div
+      ngComboboxWidget
+      cdkTrapFocus
+      cdkTrapFocusAutoCapture
+      role="dialog"
+      [attr.aria-label]="ariaLabel() ?? placeholder()"
+      class="mt-2 flex w-[25rem] max-w-[calc(100vw-1rem)] flex-col gap-4 rounded-md border bg-popover p-4 text-popover-foreground shadow-md outline-none"
+    >
+      <div class="flex gap-3">
+        <app-date-picker
+          class="min-w-0 flex-1"
+          [size]="size()"
+          [label]="fromLabel()"
+          [ariaLabel]="fromLabel()"
+          [placeholder]="emptyFieldText()"
+          [value]="draftStart()"
+          [locale]="locale()"
+          [disabled]="isDisabled() || startDisabled()"
+          [invalid]="!!displayError()"
+          [minDate]="minDate()"
+          [maxDate]="maxDate()"
+          [previousMonthLabel]="previousMonthLabel()"
+          [nextMonthLabel]="nextMonthLabel()"
+          [previousYearLabel]="previousYearLabel()"
+          [nextYearLabel]="nextYearLabel()"
+          [weekdayLabels]="weekdayLabels()"
+          [firstDayOfWeek]="firstDayOfWeek()"
+          align="left"
+          (valueChange)="onStartSelected($event)"
+        />
+        <app-date-picker
+          class="min-w-0 flex-1"
+          [size]="size()"
+          [label]="toLabel()"
+          [ariaLabel]="toLabel()"
+          [placeholder]="emptyFieldText()"
+          [value]="draftEnd()"
+          [locale]="locale()"
+          [disabled]="isDisabled() || endDisabled()"
+          [invalid]="!!displayError()"
+          [minDate]="endMinDate()"
+          [maxDate]="maxDate()"
+          [previousMonthLabel]="previousMonthLabel()"
+          [nextMonthLabel]="nextMonthLabel()"
+          [previousYearLabel]="previousYearLabel()"
+          [nextYearLabel]="nextYearLabel()"
+          [weekdayLabels]="weekdayLabels()"
+          [firstDayOfWeek]="firstDayOfWeek()"
+          align="right"
+          (valueChange)="onEndSelected($event)"
+        />
+      </div>
+
+      @if (displayError(); as error) {
+        <p class="text-sm text-destructive" role="alert">{{ error }}</p>
+      }
+
+      <div class="flex justify-end gap-2">
+        <button type="button" appButton variant="ghost" (click)="onClear()">
+          {{ clearLabel() }}
+        </button>
+        <button type="button" appButton (click)="onApply()">{{ applyLabel() }}</button>
+      </div>
+    </div>
+  </ng-template>
+</ng-template>
