@@ -28,7 +28,7 @@ import { buttonVariants, type ButtonSize, type ButtonVariant } from './button.va
 })
 export class Button {
   readonly variant = input<ButtonVariant>('default');
-  readonly size = input<ButtonSize>('default');
+  readonly size = input<ButtonSize>('md');
   readonly class = input<string>('');
 
   protected readonly classes = computed(() =>
