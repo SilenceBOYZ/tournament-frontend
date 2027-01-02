@@ -1,0 +1,46 @@
+<h1 appTypo="h1">Input</h1>
+<p appTypo="lead" class="mt-2">
+  Directive <code appTypo="code">appInput</code> on a native
+  <code appTypo="code">&lt;input&gt;</code> — pairs with Angular
+  <code appTypo="code">FormControl</code>.
+</p>
+
+<app-preview
+  title="FormControl"
+  description="[formControl] binds the control; the value tracks live."
+>
+  <div class="w-full max-w-sm space-y-3">
+    <input appInput [formControl]="name" placeholder="Team name" />
+    <input appInput [formControl]="city" placeholder="City" />
+    <p appTypo="muted">name = "{{ name.value }}" · city = "{{ city.value }}"</p>
+  </div>
+</app-preview>
+
+<app-preview
+  title="Invalid"
+  description="Validators.required + touched → appInput sets aria-invalid, shadcn turns the border red."
+>
+  <div class="w-full max-w-sm space-y-2">
+    <input appInput [formControl]="name" placeholder="Team name" />
+    @if (name.invalid && name.touched) {
+      <p class="text-sm text-destructive">Team name is required.</p>
+    } @else {
+      <p appTypo="muted">Focus it, then blur while empty.</p>
+    }
+  </div>
+</app-preview>
+
+<app-preview title="Sizes" description="sm · md (default) · lg — same heights as Button.">
+  <div class="w-full max-w-sm space-y-3">
+    <input appInput size="sm" [formControl]="city" placeholder="Small" />
+    <input appInput size="md" [formControl]="city" placeholder="Medium" />
+    <input appInput size="lg" [formControl]="city" placeholder="Large" />
+  </div>
+</app-preview>
+
+<app-preview
+  title="Disabled"
+  description="A disabled FormControl disables the input: grey background, muted text, not-allowed cursor."
+>
+  <input appInput [formControl]="disabled" class="w-full max-w-sm" />
+</app-preview>

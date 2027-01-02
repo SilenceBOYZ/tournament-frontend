@@ -1,0 +1,157 @@
+@if (label()) {
+  <span appTypo="small" class="select-none">{{ label() }}</span>
+}
+
+<div
+  #combobox="ngCombobox"
+  ngCombobox
+  [disabled]="isDisabled()"
+  [expanded]="popupExpanded()"
+  (expandedChange)="onTriggerExpandedChange($event)"
+  [class]="fieldClass()"
+  [attr.aria-label]="ariaLabel() ?? label()"
+  [attr.aria-invalid]="showInvalid() || null"
+>
+  <span class="truncate" [class.text-muted-foreground]="!value()">{{ displayValue() }}</span>
+  <svg lucideCalendar class="size-4 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+</div>
+
+<ng-template #popup ngComboboxPopup [combobox]="combobox" popupType="dialog">
+  <div
+    #panel
+    ngComboboxWidget
+    cdkTrapFocus
+    cdkTrapFocusAutoCapture
+    role="dialog"
+    tabindex="-1"
+    [attr.aria-label]="ariaLabel() ?? label()"
+    [class]="popupClass()"
+    [style.transform]="popupTransform()"
+    (keydown)="onPopupKeydown($event)"
+  >
+    @if (pickerView() === 'days') {
+      <div class="mb-3 flex items-center justify-between">
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          size="icon-sm"
+          [attr.aria-label]="previousMonthLabel()"
+          (click)="onPreviousMonth()"
+        >
+          <svg lucideChevronLeft></svg>
+        </button>
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          size="sm"
+          class="font-semibold capitalize"
+          (click)="onOpenMonthsView()"
+        >
+          {{ monthLabel() }}
+        </button>
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          size="icon-sm"
+          [attr.aria-label]="nextMonthLabel()"
+          (click)="onNextMonth()"
+        >
+          <svg lucideChevronRight></svg>
+        </button>
+      </div>
+
+      <!-- Angular Aria grid: <td ngGridCell> is the cell, the <button ngGridCellWidget>
+           inside it is what gets focus/click (same split as the docs example). -->
+      <table
+        ngGrid
+        focusMode="roving"
+        rowWrap="nowrap"
+        colWrap="nowrap"
+        class="w-full table-fixed border-collapse"
+      >
+        <thead>
+          <tr>
+            @for (weekday of weekdayLabels(); track $index) {
+              <th scope="col" class="h-8 text-center text-xs font-normal text-muted-foreground">
+                {{ weekday }}
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (week of weeks(); track $index) {
+            <tr ngGridRow>
+              @for (day of week; track day?.getTime() ?? $index) {
+                @if (day) {
+                  <td ngGridCell role="gridcell" class="p-0.5" [disabled]="isDisabledDay(day)">
+                    <button
+                      type="button"
+                      ngGridCellWidget
+                      [class]="dayCellClass(day)"
+                      [disabled]="isDisabledDay(day)"
+                      [attr.aria-disabled]="isDisabledDay(day) ? 'true' : null"
+                      (click)="onDaySelected(day)"
+                      (activated)="onDaySelected(day)"
+                      (keydown.space)="onDaySelected(day)"
+                    >
+                      {{ day.getDate() }}
+                    </button>
+                  </td>
+                } @else {
+                  <td aria-hidden="true"></td>
+                }
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <!-- Month grid: an alternate view of the same panel (not a nested popup). -->
+      <div class="mb-3 flex items-center justify-between">
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          size="icon-sm"
+          [attr.aria-label]="previousYearLabel()"
+          (click)="onPreviousYear()"
+        >
+          <svg lucideChevronLeft></svg>
+        </button>
+        <span appTypo="small">{{ monthsViewYear() }}</span>
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          size="icon-sm"
+          [attr.aria-label]="nextYearLabel()"
+          (click)="onNextYear()"
+        >
+          <svg lucideChevronRight></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1" role="grid">
+        @for (name of monthShortNames(); track $index) {
+          <button
+            type="button"
+            role="gridcell"
+            [class]="monthCellClass($index)"
+            [disabled]="isMonthDisabled($index)"
+            [attr.aria-disabled]="isMonthDisabled($index) ? 'true' : null"
+            (click)="onMonthSelected($index)"
+          >
+            {{ name }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+@if (popupExpanded()) {
+  <ng-container [ngTemplateOutlet]="popup" />
+}

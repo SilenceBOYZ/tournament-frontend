@@ -1,0 +1,89 @@
+@if (label()) {
+  <span appTypo="small" class="select-none">{{ label() }}</span>
+}
+
+<div
+  #combobox="ngCombobox"
+  ngCombobox
+  [disabled]="isDisabled()"
+  [expanded]="popupExpanded()"
+  (expandedChange)="onExpandedChange($event)"
+  [class]="triggerClass()"
+  [attr.aria-label]="ariaLabel() ?? (label() || placeholder())"
+  [attr.aria-invalid]="showInvalid() || null"
+>
+  <span class="flex min-w-0 items-center gap-1.5">
+    <span class="truncate" [class.text-muted-foreground]="!hasValue()">{{ displayLabel() }}</span>
+    @if (moreText()) {
+      <span appTypo="muted" class="shrink-0">{{ moreText() }}</span>
+    }
+  </span>
+  <svg lucideChevronDown aria-hidden="true" [class]="chevronClass()"></svg>
+</div>
+
+<ng-template
+  [cdkConnectedOverlay]="{
+    origin: combobox.element,
+    usePopover: 'inline',
+    matchWidth: true,
+    positions: positions,
+    viewportMargin: 8,
+  }"
+  [cdkConnectedOverlayOpen]="popupExpanded()"
+  (overlayOutsideClick)="onOutsideClick($event)"
+  (detach)="onExpandedChange(false)"
+>
+  <ng-template ngComboboxPopup [combobox]="combobox" popupType="listbox">
+    <div
+      class="w-full min-w-32 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+    >
+      @if (options().length) {
+        <div
+          #listbox="ngListbox"
+          ngListbox
+          ngComboboxWidget
+          [tabindex]="-1"
+          focusMode="activedescendant"
+          selectionMode="explicit"
+          [multi]="multiple()"
+          [value]="listValues()"
+          (valueChange)="onListValueChange($event)"
+          [activeDescendant]="listbox.activeDescendant()"
+          class="flex max-h-60 flex-col gap-0.5 overflow-y-auto outline-none"
+        >
+          @for (option of options(); track option.value) {
+            <div
+              ngOption
+              [value]="option.value"
+              [label]="option.label"
+              [disabled]="!!option.disabled"
+              class="group relative flex w-full cursor-pointer items-center gap-2 rounded-sm py-1.5 text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent"
+              [class]="multiple() ? 'pr-2 pl-2' : 'pr-8 pl-2'"
+            >
+              @if (multiple()) {
+                <!-- Checkbox look (shadcn Checkbox), driven by the option's aria-selected. -->
+                <span
+                  class="flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input shadow-xs group-aria-selected:border-primary group-aria-selected:bg-primary group-aria-selected:text-primary-foreground"
+                  aria-hidden="true"
+                >
+                  <svg lucideCheck class="invisible size-3.5 group-aria-selected:visible"></svg>
+                </span>
+              }
+              <span class="truncate">{{ option.label }}</span>
+              @if (!multiple()) {
+                <span
+                  class="invisible absolute right-2 flex size-3.5 items-center justify-center group-aria-selected:visible"
+                  aria-hidden="true"
+                >
+                  <svg lucideCheck class="size-4"></svg>
+                </span>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <p appTypo="muted" class="px-2 py-1.5">{{ emptyText() }}</p>
+      }
+    </div>
+  </ng-template>
+</ng-template>

@@ -7,6 +7,7 @@ import {
   LucideUsers,
   LucideTimer,
 } from '@lucide/angular';
+import { Icon } from '@shared/ui/icon/icon';
 import { Typo } from '@shared/ui/typography/typography';
 import { Preview } from '@features/ui-playground/preview/preview';
 
@@ -15,6 +16,7 @@ import { Preview } from '@features/ui-playground/preview/preview';
   imports: [
     Typo,
     Preview,
+    Icon,
     LucideTrophy,
     LucideUsers,
     LucideCalendar,

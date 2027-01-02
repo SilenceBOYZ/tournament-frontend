@@ -1,0 +1,75 @@
+<h1 appTypo="h1">Colors</h1>
+<p appTypo="lead" class="mt-2">
+  FIBA sport palette — navy, gold, red, green, steel — mapped onto shadcn tokens.
+</p>
+
+<app-preview title="Tokens" description='Left: light. Right: the same tokens inside class="dark".'>
+  <div class="grid w-full gap-4 sm:grid-cols-2">
+    @for (mode of ['light', 'dark']; track mode) {
+      <div [class]="mode === 'dark' ? 'dark' : ''">
+        <div class="space-y-2 rounded-lg border bg-background p-4 text-foreground">
+          <p appTypo="small" class="capitalize">{{ mode }}</p>
+          @for (s of swatches; track s.token) {
+            <div
+              class="flex h-10 items-center justify-between rounded-sm border px-3 text-sm"
+              [class]="s.bg + ' ' + s.fg"
+            >
+              <span class="font-medium">{{ s.token }}</span>
+              <span class="font-mono text-xs opacity-80">Aa</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</app-preview>
+
+<app-preview
+  title="Badge palette"
+  description="Pastel hues used only by appBadge variants. Left light, right dark."
+>
+  <div class="grid w-full gap-4 sm:grid-cols-2">
+    @for (mode of ['light', 'dark']; track mode) {
+      <div [class]="mode === 'dark' ? 'dark' : ''">
+        <div class="grid grid-cols-2 gap-2 rounded-lg border bg-background p-4">
+          @for (h of hues; track h.name) {
+            <div
+              class="flex items-center justify-between gap-2 rounded-sm px-3 py-2"
+              [class]="h.bg + ' ' + h.fg"
+            >
+              <span class="text-sm font-medium capitalize">{{ h.name }}</span>
+              <span class="size-4 shrink-0 rounded-full" [class]="h.solid"></span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</app-preview>
+
+<app-preview title="Chart" description="chart-1 … chart-5 — for stats and leaderboards.">
+  @for (c of charts; track c; let i = $index) {
+    <div class="flex flex-col items-center gap-1">
+      <div class="size-12 rounded-sm" [class]="c"></div>
+      <span class="font-mono text-xs text-muted-foreground">{{ i + 1 }}</span>
+    </div>
+  }
+</app-preview>
+
+<app-preview title="In use" description="Components on light and dark.">
+  <div class="grid w-full gap-4 sm:grid-cols-2">
+    @for (mode of ['light', 'dark']; track mode) {
+      <div [class]="mode === 'dark' ? 'dark' : ''">
+        <div class="flex flex-wrap items-center gap-2 rounded-lg border bg-background p-4">
+          <button appButton size="sm">Primary</button>
+          <button appButton size="sm" variant="outline">Outline</button>
+          <button appButton size="sm" variant="ghost">Ghost</button>
+          <button appButton size="sm" variant="destructive">Delete</button>
+          <span appBadge>Approved</span>
+          <span appBadge variant="secondary">Pending</span>
+          <span appBadge class="bg-brand text-brand-foreground">LIVE</span>
+        </div>
+      </div>
+    }
+  </div>
+</app-preview>

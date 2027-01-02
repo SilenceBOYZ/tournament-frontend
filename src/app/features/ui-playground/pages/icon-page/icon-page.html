@@ -13,10 +13,16 @@
   <svg lucideShield></svg>
 </app-preview>
 
-<app-preview title="Size" description="class size-* (Tailwind) — default is 24px.">
-  <svg lucideTrophy class="size-4"></svg>
-  <svg lucideTrophy class="size-5"></svg>
-  <svg lucideTrophy></svg>
+<app-preview
+  title="Size"
+  description='appIcon="sm | md | lg" — 16 / 20 / 24 px. Empty appIcon = md.'
+>
+  <svg lucideTrophy appIcon="sm"></svg>
+  <svg lucideTrophy appIcon="md"></svg>
+  <svg lucideTrophy appIcon="lg"></svg>
+</app-preview>
+
+<app-preview title="Custom size" description="Any other size: a Tailwind size-* class.">
   <svg lucideTrophy class="size-8"></svg>
   <svg lucideTrophy class="size-10"></svg>
 </app-preview>

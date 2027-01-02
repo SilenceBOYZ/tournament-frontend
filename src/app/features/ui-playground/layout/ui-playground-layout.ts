@@ -11,8 +11,13 @@ import { Typo } from '@shared/ui/typography/typography';
 })
 export class UiPlaygroundLayout {
   protected readonly navItems = [
+    { path: 'colors', label: 'Colors' },
     { path: 'typography', label: 'Typography' },
     { path: 'button', label: 'Button' },
+    { path: 'badge', label: 'Badge' },
+    { path: 'input', label: 'Input' },
+    { path: 'date-picker', label: 'Date Picker' },
+    { path: 'select', label: 'Select' },
     { path: 'icon', label: 'Icon' },
     { path: 'table', label: 'Table' },
   ];
